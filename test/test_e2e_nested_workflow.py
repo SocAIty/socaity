@@ -33,8 +33,8 @@ pytestmark = [
 def _child_doc(wf_id: str, tag: str) -> dict:
     return {
         "id": wf_id,
-        "title": f"Nested child {tag}",
-        "goal": "Tag incoming text.",
+        "display_name": f"Nested child {tag}",
+        "description": "Tag incoming text.",
         "nodes": [
             {"id": "nd_in", "kind": "transform", "title": "in", "op": "identity"},
             {"id": "nd_out", "kind": "transform", "title": "out", "op": "identity"},
@@ -45,11 +45,11 @@ def _child_doc(wf_id: str, tag: str) -> dict:
     }
 
 
-def _parent_doc(title: str, child_wf_id: str, child_rev_id: str) -> dict:
+def _parent_doc(display_name: str, child_wf_id: str, child_rev_id: str) -> dict:
     return {
         "id": f"wf_{uuid4()}",
-        "title": title,
-        "goal": "Call nested child workflow.",
+        "display_name": display_name,
+        "description": "Call nested child workflow.",
         "nodes": [
             {"id": "nd_in", "kind": "transform", "title": "in", "op": "identity"},
             {

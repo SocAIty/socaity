@@ -102,8 +102,8 @@ def run() -> None:
         sum_js = "return input.left + input.right;"
         wf_doc = {
             "id": f"wf_{uuid4()}",
-            "title": "Code + Transform to_json E2E",
-            "goal": "Emit fenced JSON from JS, decode with to_json transform, and sum in downstream JS.",
+            "display_name": "Code + Transform to_json E2E",
+            "description": "Emit fenced JSON from JS, decode with to_json transform, and sum in downstream JS.",
             "nodes": [
                 _code_service_node("nd_emit", "Emit fenced JSON", svc, details, ep, cat_ep, fenced_js),
                 {"id": "nd_parse", "kind": "transform", "title": "Convert", "op": "to_json", "config": {}},
@@ -142,8 +142,8 @@ def run() -> None:
         # Also verify raw JSON string preservation inside a workflow feeding into to_json:
         wf_raw_doc = {
             "id": f"wf_{uuid4()}",
-            "title": "JSON.stringify parsed by the worker",
-            "goal": "JSON.stringify is parsed by the worker; to_json passes the object through.",
+            "display_name": "JSON.stringify parsed by the worker",
+            "description": "JSON.stringify is parsed by the worker; to_json passes the object through.",
             "nodes": [
                 _code_service_node("nd_raw", "Stringify", svc, details, ep, cat_ep, "return JSON.stringify({ raw: 42 });"),
                 {"id": "nd_to_json", "kind": "transform", "title": "Convert", "op": "to_json", "config": {}},

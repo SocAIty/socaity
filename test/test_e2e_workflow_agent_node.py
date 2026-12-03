@@ -34,8 +34,8 @@ pytestmark = [
 def _build_workflow_doc() -> dict:
     return {
         "id": f"wf_{uuid4()}",
-        "title": "Inline AgentNode Structured Output E2E",
-        "goal": "Extract capital city and country as structured JSON and pass city downstream",
+        "display_name": "Inline AgentNode Structured Output E2E",
+        "description": "Extract capital city and country as structured JSON and pass city downstream",
         "nodes": [
             {"id": "nd_input", "kind": "transform", "title": "input", "op": "identity"},
             {
