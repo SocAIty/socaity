@@ -79,8 +79,8 @@ def _connector_doc(service, endpoint) -> dict:
     assert details is not None and details.connector is not None
     return {
         "id": f"wf_{uuid4()}",
-        "title": "GitHub connector e2e",
-        "goal": f"List the branches of the private {PRIVATE_REPO} repository through the GitHub MCP connector.",
+        "display_name": "GitHub connector e2e",
+        "description": f"List the branches of the private {PRIVATE_REPO} repository through the GitHub MCP connector.",
         "nodes": [
             {"id": "nd_input", "kind": "transform", "title": "input", "op": "identity"},
             {

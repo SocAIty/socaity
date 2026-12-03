@@ -35,8 +35,8 @@ pytestmark = [
 TITLE = f"Publish fork probe {int(time.time())}"
 BASE_DOC = {
     "id": f"wf_{uuid4()}",
-    "title": TITLE,
-    "goal": "Wait shortly, then pass the text input through.",
+    "display_name": TITLE,
+    "description": "Wait shortly, then pass the text input through.",
     "nodes": [
         {"id": "nd_input", "kind": "transform", "title": "input", "op": "identity"},
         {"id": "nd_wait", "kind": "control", "title": "Wait", "config": {"op": "wait", "seconds": 1}},
@@ -113,7 +113,7 @@ def run() -> None:
         fetched = client.get_workflow(wf_id)
         assert fetched is not None, "second user cannot see the published workflow"
         document = fetched.document.model_dump(mode="json", exclude_none=True)
-        env.log("T2B", f"second user fetched published workflow: {fetched.title}")
+        env.log("T2B", f"second user fetched published workflow: {fetched.display_name}")
 
         # Saving a foreign public workflow forks the lineage into a new workflow owned by second user.
         modified = copy.deepcopy(document)

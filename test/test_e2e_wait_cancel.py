@@ -39,8 +39,8 @@ pytestmark = [
 
 BASE_DOC = {
     "id": f"wf_{uuid4()}",
-    "title": "Wait cancel probe",
-    "goal": "Pass the text input through unchanged.",
+    "display_name": "Wait cancel probe",
+    "description": "Pass the text input through unchanged.",
     "nodes": [
         {"id": "nd_input", "kind": "transform", "title": "input", "op": "identity"},
         {"id": "nd_echo", "kind": "transform", "title": "echo", "op": "identity"},
