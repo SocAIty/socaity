@@ -17,7 +17,7 @@ dependencies = [
     "httpx2>=2.9",
     "fastsdk>=0.4.28",
     "apipod-registry>=0.1.15",
-    "socaity-schemas>=0.1.15",
+    "socaity-schemas>=0.1.19",
     "socaity-cli>=0.1.16",
     "media-toolkit>=0.2.25"
 ]
